@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Lab Chatbot</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, white);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .chat-container {
+      width: 400px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      background: #5197e7;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    #chatbox {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background: #f1f1f1;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 10px 15px;
+      border-radius: 15px;
+      max-width: 75%;
+      word-wrap: break-word;
+      font-size: 15px;
+    }
+
+    .user {
+      background: #7eb0ea;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 0;
+    }
+
+    .bot {
+      background: #e4e6eb;
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    button {
+      background: #0078ff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #005fcc;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="header">💬 Lab Chatbot</div>
+    <div id="chatbox"></div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function addMessage(text, sender) {
+      const chatbox = document.getElementById("chatbox");
+      const message = document.createElement("div");
+      message.className = "message " + sender;
+      message.textContent = text;
+      chatbox.appendChild(message);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function sendMessage() {
+      const inputBox = document.getElementById("userInput");
+      const input = inputBox.value.trim();
+      if (!input) return;
+      addMessage(input, "user");
+      inputBox.value = "";
+
+      const response = getBotResponse(input.toLowerCase());
+      setTimeout(() => addMessage(response, "bot"), 500);
+    }
+
+    function getBotResponse(input) {
+      if (input.includes("hello")) return "Hi there! How can I help you today?";
+      else if (input.includes("your name")) return "I’m LabBot, your smart lab assistant ";
+      else if (input.includes("how are you")) return "I’m great! Thanks for asking ";
+      else if (input.includes("what can you do")) return "I can answer basic questions about your lab work!";
+      else if (input.includes("bye")) return "Goodbye!  Have a productive day!";
+      else return "Sorry, I didn’t understand that. Could you rephrase?";
+    }
+  </script>
+</body>
+</html>
